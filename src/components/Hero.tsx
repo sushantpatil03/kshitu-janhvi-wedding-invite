@@ -1,0 +1,106 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
+import { WEDDING } from "@/data/wedding";
+import { ToranGarland } from "./ToranGarland";
+import { SwayingLanterns } from "./SwayingLanterns";
+
+interface HeroProps {
+  guestName: string | null;
+  revealed: boolean;
+}
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+export function Hero({ guestName, revealed }: HeroProps) {
+  const prefersReduced = useReducedMotion();
+
+  const item = (delay: number) =>
+    prefersReduced
+      ? { initial: { opacity: 1 }, animate: { opacity: 1 } }
+      : {
+          initial: { opacity: 0, y: 16 },
+          animate: revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 },
+          transition: { duration: 0.75, delay, ease: EASE },
+        };
+
+  return (
+    <header className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_38%,#7d2a49_0%,#5c1a33_54%,#3e0f22_100%)] px-6 pb-16 pt-28 text-center text-cream">
+      <ToranGarland />
+      <SwayingLanterns />
+
+      <div className="relative z-20 flex max-w-md flex-col items-center">
+        {/* Blessing */}
+        <motion.p
+          {...item(0.15)}
+          className="text-xs tracking-[0.24em] text-gold-soft/90 uppercase"
+        >
+          {WEDDING.blessing}
+        </motion.p>
+
+        {/* Personalized greeting + invite line */}
+        <motion.div {...item(0.35)} className="mt-5 space-y-1.5">
+          {guestName && (
+            <p className="font-serif-editorial text-xl font-medium italic text-gold-soft sm:text-2xl">
+              Dear {guestName},
+            </p>
+          )}
+          <p className="text-sm leading-relaxed tracking-wide text-cream/85 sm:text-base">
+            {WEDDING.inviteLine}
+          </p>
+        </motion.div>
+
+        {/* Couple names */}
+        <div className="my-7 flex flex-col items-center">
+          <motion.h1
+            {...item(0.55)}
+            className="font-script text-[clamp(3.35rem,13vw,5.25rem)] leading-[1.02] text-cream drop-shadow-[0_4px_18px_rgba(0,0,0,0.28)]"
+          >
+            {WEDDING.couple.first}
+          </motion.h1>
+
+          <motion.span
+            {...item(0.72)}
+            className="font-script my-0.5 text-3xl text-gold-soft sm:text-4xl"
+          >
+            {WEDDING.couple.amp}
+          </motion.span>
+
+          <motion.span
+            {...item(0.88)}
+            className="font-script text-[clamp(3.35rem,13vw,5.25rem)] leading-[1.02] text-cream drop-shadow-[0_4px_18px_rgba(0,0,0,0.28)]"
+          >
+            {WEDDING.couple.second}
+          </motion.span>
+        </div>
+
+        {/* Date pill */}
+        <motion.div
+          {...item(1.1)}
+          className="rounded-full border border-gold/65 bg-wine-deep/45 px-6 py-2 text-sm tracking-[0.16em] text-gold-soft uppercase backdrop-blur-sm sm:text-base"
+        >
+          {WEDDING.dateDisplay}
+        </motion.div>
+
+        {/* Venue */}
+        <motion.p
+          {...item(1.25)}
+          className="mt-4 text-sm tracking-wide text-cream/85 sm:text-base"
+        >
+          {WEDDING.venueShort}
+        </motion.p>
+      </div>
+
+      {/* Scroll cue */}
+      <motion.a
+        href="#countdown"
+        {...item(1.45)}
+        className="absolute bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-20 flex flex-col items-center gap-1 text-[11px] uppercase tracking-[0.24em] text-cream/65 transition-colors hover:text-gold-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+      >
+        <span>Scroll for details</span>
+        <ChevronDown className="h-4 w-4 animate-bounce" aria-hidden="true" />
+      </motion.a>
+    </header>
+  );
+}

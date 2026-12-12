@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aarav & Meera – Wedding Invitation</title>
+<meta name="claude:search" content="A mobile-first Indian wedding invitation page. A deep wine-red opening with a marigold toran and swaying lanterns, script names, a live countdown, family details, two celebration cards with map links, and a closing blessing. Like an animated e-invite or digital shaadi card.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#5c1a33;--wine2:#7d2a49;--rose:#b4607a;--gold:#e8a33d;--cream:#fbe6d0;
+--bg:#fbf3ea;--card:#fffaf3;--ink:#3b2230;--mute:#7a5a68;--line:#e9d3c4;--head:#5c1a33;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d0f17;--card:#2a1622;--ink:#f6e8dc;--mute:#c9a9b6;--line:#4a2a3b;--head:#f2b8c9}}
+:root[data-theme="dark"]{--bg:#1d0f17;--card:#2a1622;--ink:#f6e8dc;--mute:#c9a9b6;--line:#4a2a3b;--head:#f2b8c9}
+html{background:var(--wine);scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0 auto;max-width:480px;background:var(--bg);color:var(--ink);font:500 19px/1.6 'Cormorant Garamond',Georgia,serif;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+.script{font-family:'Pinyon Script','Snell Roundhand',cursive;font-weight:400;line-height:1.1}
+
+/* hero: the one big moment */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:150px 24px 90px;color:var(--cream);overflow:hidden;
+background:radial-gradient(120% 70% at 50% 38%,#8a2f50 0%,var(--wine) 55%,#3e0f22 100%)}
+.toran{position:absolute;top:0;left:0;width:100%;height:78px}
+.ln{position:absolute;top:0;width:44px;height:100px;transform-origin:50% 0;animation:sway 5s ease-in-out infinite;filter:drop-shadow(0 6px 14px rgba(232,163,61,.55))}
+.l1{left:14%;animation-delay:-1s}.l2{left:46%;top:-10px;animation-delay:-2.5s;height:116px;width:50px}.l3{right:14%;animation-delay:-4s}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.bless{font-style:italic;font-size:.95rem;color:#f3cfa3;opacity:0;animation:rise 1.2s .3s both}
+.lead{font-size:1.05rem;margin:18px 0 6px;opacity:0;animation:rise 1.2s .7s both}
+.names{font-size:4.6rem;color:#fff1e0;text-shadow:0 0 30px rgba(232,163,61,.35)}
+.n1,.n2{display:block;animation:ink 1.8s cubic-bezier(.2,.7,.2,1) both}
+.n1{animation-delay:1.1s}.n2{animation-delay:1.9s;margin-top:-6px}
+.amp{display:block;font-size:2rem;color:var(--gold);margin:-4px 0;animation:ink 1.4s 1.6s both}
+@keyframes ink{from{opacity:0;filter:blur(10px);transform:scale(.92)}to{opacity:1;filter:none;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.when{display:inline-flex;align-items:center;gap:16px;margin-top:30px;padding:14px 26px;border:1px solid rgba(232,163,61,.7);border-radius:999px;background:rgba(255,255,255,.06);font-size:1.15rem;animation:rise 1.2s 2.7s both}
+.when i{width:1px;height:20px;background:var(--gold)}
+.place{margin-top:16px;font-style:italic;color:#f3cfa3;animation:rise 1.2s 3s both}
+.scroll{position:absolute;bottom:26px;left:0;right:0;font-size:.9rem;color:#f3cfa3;animation:rise 1s 3.4s both}
+.scroll::after{content:"";display:block;width:1px;height:28px;margin:8px auto 0;background:linear-gradient(var(--gold),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* body sections */
+section{padding:64px 22px;text-align:center}
+.h2{font-size:2.7rem;color:var(--head);margin-bottom:6px}
+.sub{color:var(--mute);font-style:italic}
+.orn{display:block;width:120px;height:14px;margin:14px auto 26px}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 0 10px}
+.count b{display:block;font-size:2rem;font-weight:600;color:var(--head);line-height:1}
+.count span{font-size:.85rem;color:var(--mute)}
+.fam{background:var(--card);border-block:1px solid var(--line)}
+.fam h3{font-size:2.3rem;color:var(--rose)}
+.fam p{font-size:1.2rem;font-weight:600;margin:4px 0}
+.fam small{display:block;color:var(--mute);font-size:1rem}
+.fam hr{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:34px 0}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:6px 6px 28px 28px;padding:34px 22px 28px;margin:0 0 22px;box-shadow:0 18px 40px -22px rgba(92,26,51,.45)}
+.card h3{font-size:2.4rem;color:var(--head)}
+.card dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin:20px 0 6px}
+.card dt{font-style:italic;color:var(--mute);font-size:.95rem}
+.card dd{margin:0;font-weight:600;font-size:1.15rem}
+.card .wide{grid-column:1/-1}
+.btn{display:inline-block;margin-top:16px;padding:10px 26px;border:1px solid var(--rose);border-radius:999px;color:var(--head);text-decoration:none;font-weight:600}
+.btn:hover,.btn:focus-visible{background:var(--wine);color:var(--cream);outline:none}
+.end{background:linear-gradient(180deg,var(--wine2),var(--wine));color:var(--cream);padding:80px 24px 90px}
+.end .script{font-size:3.4rem;color:#fff1e0}
+.end p{margin-top:16px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e8782d"/></linearGradient>
+<symbol id="ln" viewBox="0 0 40 90"><path d="M20 0v22" stroke="#e8a33d" stroke-width="1.2"/><rect x="14" y="20" width="12" height="5" rx="2" fill="#e8a33d"/><path d="M20 25c14 0 16 12 16 20s-2 20-16 20S4 53 4 45 6 25 20 25z" fill="url(#g)"/><path d="M20 25v40M12 27c-4 8-4 30 0 36M28 27c4 8 4 30 0 36" stroke="#7d2a49" stroke-width=".8" fill="none" opacity=".45"/><rect x="15" y="65" width="10" height="4" rx="2" fill="#e8a33d"/><path d="M20 69v15" stroke="#e8a33d" stroke-width="1.2"/></symbol>
+<symbol id="orn" viewBox="0 0 120 14"><path d="M0 7h46M74 7h46" stroke="#e8a33d" stroke-width="1"/><path d="M60 0l7 7-7 7-7-7z" fill="#e8a33d"/><circle cx="48" cy="7" r="2" fill="#b4607a"/><circle cx="72" cy="7" r="2" fill="#b4607a"/></symbol>
+</defs></svg>
+
+<header class="hero">
+  <svg class="toran" id="toran" viewBox="0 0 480 78" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <svg class="ln l1" aria-hidden="true"><use href="#ln"/></svg><svg class="ln l2" aria-hidden="true"><use href="#ln"/></svg><svg class="ln l3" aria-hidden="true"><use href="#ln"/></svg>
+  <p class="bless">Shri Ganeshaya Namah</p>
+  <p class="lead">Together with their families, we joyfully invite you to celebrate the wedding of</p>
+  <h1 class="script names"><span class="n1">Aarav</span><span class="amp">&</span><span class="n2">Meera</span></h1>
+  <div class="when"><span>14 February 2027</span><i></i><span>6:00 PM</span></div>
+  <p class="place">Rose Garden Lawns, Pune</p>
+  <p class="scroll">scroll for details</p>
+</header>
+
+<section>
+  <p class="sub">counting down to the muhurat</p>
+  <div class="count" role="timer" aria-live="off"><div><b id="d">00</b><span>days</span></div><div><b id="h">00</b><span>hours</span></div><div><b id="m">00</b><span>mins</span></div><div><b id="s">00</b><span>secs</span></div></div>
+</section>
+
+<section class="fam">
+  <p class="sub">Joyfully invited by</p>
+  <h2 class="script h2">Our Families</h2>
+  <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+  <h3 class="script">Meera</h3>
+  <p>Mrs. Sunita & Mr. Ramesh Kulkarni</p>
+  <small>Residing at Nanded, Maharashtra</small>
+  <hr>
+  <h3 class="script">Aarav</h3>
+  <p>Mrs. Anita & Mr. Prakash Deshmukh</p>
+  <small>Residing at Jalgaon, Maharashtra</small>
+</section>
+
+<section>
+  <p class="sub">Please join us for</p>
+  <h2 class="script h2">The Celebrations</h2>
+  <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+  <article class="card">
+    <h3 class="script">Haldi & Sangeet</h3>
+    <dl><div><dt>Date</dt><dd>Sat, 13 Feb 2027</dd></div><div><dt>Time</dt><dd>5:00 PM onwards</dd></div>
+    <div class="wide"><dt>Venue</dt><dd>Rose Garden Lawns, Pune</dd></div></dl>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rose+Garden+Lawns+Pune" target="_blank" rel="noopener">View on map</a>
+  </article>
+  <article class="card">
+    <h3 class="script">Wedding Muhurat</h3>
+    <dl><div><dt>Date</dt><dd>Sun, 14 Feb 2027</dd></div><div><dt>Muhurat</dt><dd>6:00 PM</dd></div>
+    <div class="wide"><dt>Venue</dt><dd>Rose Garden Lawns, Pune</dd></div></dl>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rose+Garden+Lawns+Pune" target="_blank" rel="noopener">View on map</a>
+  </article>
+</section>
+
+<footer class="end">
+  <h2 class="script">Two Hearts, One Journey</h2>
+  <p>With love and gratitude, we look forward to celebrating with you</p>
+  <p class="sub" style="color:#f3cfa3">Aarav Deshmukh & Meera Kulkarni<br>14 February 2027, Rose Garden Lawns, Pune</p>
+</footer>
+
+<script>
+(function(){
+  var t=document.getElementById('toran');
+  var h='<path d="M0 6Q240 70 480 6" fill="none" stroke="#e8a33d" stroke-width="1.2"/>';
+  for(var i=0;i<=22;i++){var u=i/22,x=u*480,y=14+4*u*(1-u)*32;
+    h+='<circle cx="'+x+'" cy="'+y+'" r="7.5" fill="'+(i%2?'#f2b13d':'#e8832d')+'"/><circle cx="'+x+'" cy="'+y+'" r="3" fill="#fbd27a"/>';}
+  t.innerHTML=h;
+  var end=new Date('2027-02-14T18:00:00+05:30').getTime();
+  var el={d:document.getElementById('d'),h:document.getElementById('h'),m:document.getElementById('m'),s:document.getElementById('s')};
+  function p(v){return String(v).padStart(2,'0')}
+  function tick(){var r=Math.max(0,end-Date.now());
+    el.d.textContent=p(Math.floor(r/864e5));el.h.textContent=p(Math.floor(r/36e5)%24);
+    el.m.textContent=p(Math.floor(r/6e4)%60);el.s.textContent=p(Math.floor(r/1e3)%60);}
+  tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>

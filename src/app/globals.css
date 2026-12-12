@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --wine: #5c1a33;
+  --wine-deep: #3e0f22;
+  --wine-mid: #7d2a49;
+  --rose: #b4607a;
+  --gold: #e8a33d;
+  --gold-bright: #f2b13d;
+  --gold-amber: #e8832d;
+  --gold-soft: #fbd27a;
+  --cream: #fbe6d0;
+  --bg: #fbf3ea;
+  --card: #fffaf3;
+  --ink: #3b2230;
+  --mute: #7a5a68;
+  --line: #e9d3c4;
+}
+
+@theme inline {
+  --color-wine: var(--wine);
+  --color-wine-deep: var(--wine-deep);
+  --color-wine-mid: var(--wine-mid);
+  --color-rose: var(--rose);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-amber: var(--gold-amber);
+  --color-gold-soft: var(--gold-soft);
+  --color-cream: var(--cream);
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-script: var(--font-pinyon), cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--wine-deep);
+  color: var(--ink);
+  font-family: var(--font-cormorant), Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+.font-script {
+  font-family: var(--font-pinyon), cursive;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* Gentle lantern sway — GPU-only transform */
+@keyframes lantern-sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.animate-lantern-sway {
+  transform-origin: top center;
+  animation: lantern-sway 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-lantern-sway,
+  .animate-soft-pulse {
+    animation: none !important;
+  }
+}
