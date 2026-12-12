@@ -50,6 +50,7 @@ export default function OpenGraphImage() {
         </div>
         <div
           style={{
+            display: "flex",
             fontSize: 88,
             fontStyle: "italic",
             color: "#fbe6d0",
@@ -57,7 +58,7 @@ export default function OpenGraphImage() {
             marginBottom: 20,
           }}
         >
-          {WEDDING.couple.first} &amp; {WEDDING.couple.second}
+          {`${WEDDING.couple.first} & ${WEDDING.couple.second}`}
         </div>
         <div
           style={{

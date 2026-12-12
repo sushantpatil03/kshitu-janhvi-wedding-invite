@@ -25,7 +25,7 @@ export interface DressCodeItem {
 
 export const WEDDING = {
   couple: {
-    first: "Kshitu",
+    first: "Kshitij",
     second: "Janhvi",
     amp: "&",
   },
@@ -35,14 +35,14 @@ export const WEDDING = {
   dateDisplay: "Sunday, 14 February 2027",
   timeDisplay: "6:00 PM IST",
   /** ISO 8601 timestamp with IST (+05:30) offset for the live countdown */
-  targetIso: "2027-02-14T18:00:00+05:30",
-  venueShort: "Rose Garden Lawns, Pune",
+  targetIso: "2027-01-04T18:00:00+05:30",
+  venueShort: "Aditya Lawns, Jalgaon",
   families: [
     {
       side: "Groom",
       label: "Groom's Family",
       parents: "Smt. & Shri [Groom's Parents Name]",
-      hometown: "Pune, Maharashtra",
+      hometown: "Jalgaon, Maharashtra",
     },
     {
       side: "Bride",
