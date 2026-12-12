@@ -48,7 +48,7 @@ export const WEDDING = {
   timeDisplay: "12:35 PM IST",
   /** ISO 8601 timestamp with IST (+05:30) offset for the live countdown */
   targetIso: "2027-01-04T12:35:00+05:30",
-  venueShort: "Aditya Lawns, Bhagaon",
+  venueShort: "Aditya Lawns, Bhadgaon",
   families: [
     {
       side: "Groom",
@@ -71,8 +71,8 @@ export const WEDDING = {
       date: "Saturday, 2 January 2027",
       time: "Evening onwards",
       venue: "Aditya Lawns",
-      address: "Bhagaon, Maharashtra",
-      mapsUrl: "https://maps.google.com/?q=Aditya+Lawns+Bhagaon",
+      address: "Bhadgaon, Maharashtra",
+      mapsUrl: "https://maps.google.com/?q=Aditya+Lawns+Bhadgaon",
     },
     {
       id: "haldi",
@@ -81,8 +81,8 @@ export const WEDDING = {
       date: "Sunday, 3 January 2027",
       time: "Morning onwards",
       venue: "Aditya Lawns",
-      address: "Bhagaon, Maharashtra",
-      mapsUrl: "https://maps.google.com/?q=Aditya+Lawns+Bhagaon",
+      address: "Bhadgaon, Maharashtra",
+      mapsUrl: "https://maps.google.com/?q=Aditya+Lawns+Bhadgaon",
     },
     {
       id: "wedding-muhurat",
@@ -91,8 +91,8 @@ export const WEDDING = {
       date: "Monday, 4 January 2027",
       time: "Muhurat at 12:35 PM IST",
       venue: "Aditya Lawns",
-      address: "Bhagaon, Maharashtra",
-      mapsUrl: "https://maps.google.com/?q=Aditya+Lawns+Bhagaon",
+      address: "Bhadgaon, Maharashtra",
+      mapsUrl: "https://maps.google.com/?q=Aditya+Lawns+Bhadgaon",
     },
   ] satisfies WeddingEvent[],
   dressCode: {
@@ -123,6 +123,6 @@ export const WEDDING = {
   meta: {
     title: "Kshitij & Janhavi — Wedding Invitation",
     description:
-      "With the blessings of our families, you are warmly invited to celebrate the wedding of Kshitij & Janhavi on 4 January 2027 at Aditya Lawns, Bhagaon.",
+      "With the blessings of our families, you are warmly invited to celebrate the wedding of Kshitij & Janhavi on 4 January 2027 at Aditya Lawns, Bhadgaon.",
   },
 } as const;
