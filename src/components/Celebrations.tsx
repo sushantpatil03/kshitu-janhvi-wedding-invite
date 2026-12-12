@@ -15,7 +15,7 @@ export function Celebrations() {
         The Celebrations
       </h2>
 
-      <div className="mx-auto mt-7 grid max-w-xl gap-5 sm:grid-cols-2">
+      <div className="mx-auto mt-7 grid max-w-2xl gap-4 sm:grid-cols-3">
         {WEDDING.events.map((ev) => (
           <article
             key={ev.id}

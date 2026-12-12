@@ -7,7 +7,7 @@ export default function HomePage() {
       fallback={
         <div className="flex min-h-[100svh] items-center justify-center bg-wine-deep text-cream">
           <span className="font-script text-3xl text-gold-soft">
-            Kshitu &amp; Janhvi
+            Kshitij &amp; Janhavi
           </span>
         </div>
       }

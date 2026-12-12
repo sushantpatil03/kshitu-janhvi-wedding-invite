@@ -16,7 +16,7 @@ export function DressCode() {
         {WEDDING.dressCode.summary}
       </p>
 
-      <div className="mx-auto mt-6 grid max-w-xl gap-3.5 sm:grid-cols-2">
+      <div className="mx-auto mt-6 grid max-w-2xl gap-3.5 sm:grid-cols-3">
         {WEDDING.dressCode.items.map((item) => (
           <div
             key={item.occasion}
