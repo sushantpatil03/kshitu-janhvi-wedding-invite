@@ -23,7 +23,7 @@ export function ClosingFooter() {
         </div>
 
         <p className="mt-8 text-[10px] tracking-[0.14em] text-cream/35">
-          Crafted with love by Sushant, Kshitij&apos;s brother
+          Crafted with 🤍 by Sushant, Kshitij&apos;s brother
         </p>
       </div>
     </footer>
