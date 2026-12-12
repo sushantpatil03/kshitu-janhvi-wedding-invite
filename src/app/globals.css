@@ -59,6 +59,10 @@ body {
   font-family: var(--font-cormorant), Georgia, serif;
 }
 
+.font-marathi {
+  font-family: var(--font-marathi), serif;
+}
+
 /* Gentle lantern sway — GPU-only transform */
 @keyframes lantern-sway {
   0%,

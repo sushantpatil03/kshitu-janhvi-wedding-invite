@@ -54,7 +54,7 @@ export function EntryGate({ guestName, onOpen }: EntryGateProps) {
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         className="relative flex max-w-sm flex-col items-center"
       >
-        <p className="mb-3 text-xs uppercase tracking-[0.26em] text-gold-soft/90">
+        <p className="font-marathi mb-3 text-sm tracking-[0.06em] text-gold-soft/95 sm:text-base">
           {WEDDING.blessing}
         </p>
 

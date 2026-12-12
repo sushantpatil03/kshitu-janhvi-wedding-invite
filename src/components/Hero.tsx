@@ -42,21 +42,21 @@ export function Hero({ guestName, revealed }: HeroProps) {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute h-24 w-24 rounded-full bg-[radial-gradient(circle,rgba(251,210,122,0.34)_0%,rgba(232,163,61,0.08)_58%,transparent_75%)] blur-md sm:h-28 sm:w-28"
+            className="pointer-events-none absolute h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(251,210,122,0.42)_0%,rgba(232,163,61,0.12)_58%,transparent_75%)] blur-lg sm:h-44 sm:w-44"
           />
           <Image
             src={ganpatiImg}
             alt="Lord Ganesha"
             priority
-            sizes="(max-width: 640px) 84px, 96px"
-            className="relative h-20 w-20 object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.38)] sm:h-24 sm:w-24"
+            sizes="(max-width: 640px) 136px, 160px"
+            className="relative h-34 w-34 object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.42)] sm:h-40 sm:w-40"
           />
         </motion.div>
 
         {/* Blessing */}
         <motion.p
           {...item(0.22)}
-          className="text-xs tracking-[0.24em] text-gold-soft/90 uppercase"
+          className="font-marathi text-base tracking-[0.06em] text-gold-soft/95 sm:text-lg"
         >
           {WEDDING.blessing}
         </motion.p>

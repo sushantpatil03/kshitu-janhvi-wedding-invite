@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Pinyon_Script } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Pinyon_Script,
+  Tiro_Devanagari_Marathi,
+} from "next/font/google";
 import { WEDDING } from "@/data/wedding";
 import "./globals.css";
 
@@ -15,6 +19,13 @@ const pinyon = Pinyon_Script({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-pinyon",
+  display: "swap",
+});
+
+const tiroMarathi = Tiro_Devanagari_Marathi({
+  subsets: ["devanagari", "latin"],
+  weight: "400",
+  variable: "--font-marathi",
   display: "swap",
 });
 
@@ -52,7 +63,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${pinyon.variable} h-full`}
+      className={`${cormorant.variable} ${pinyon.variable} ${tiroMarathi.variable} h-full`}
     >
       <body className="min-h-full">{children}</body>
     </html>
