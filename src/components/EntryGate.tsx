@@ -1,6 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Volume2 } from "lucide-react";
 import { WEDDING } from "@/data/wedding";
 
 interface EntryGateProps {
@@ -10,6 +12,12 @@ interface EntryGateProps {
 
 export function EntryGate({ guestName, onOpen }: EntryGateProps) {
   const prefersReduced = useReducedMotion();
+  const [showToast, setShowToast] = useState(true);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShowToast(false), 4200);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <motion.div
@@ -98,10 +106,29 @@ export function EntryGate({ guestName, onOpen }: EntryGateProps) {
         <p className="mt-5 text-xs uppercase tracking-[0.24em] text-cream/75">
           Tap seal to open
         </p>
-        <p className="mt-1.5 text-[11px] italic tracking-wide text-gold-soft/75">
-          Best experienced with sound on
-        </p>
       </motion.div>
+
+      {/* Auto-fading volume toast on initial load */}
+      <AnimatePresence>
+        {showToast && (
+          <motion.div
+            role="status"
+            aria-live="polite"
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={
+              prefersReduced
+                ? { opacity: 0 }
+                : { opacity: 0, y: 8, transition: { duration: 0.6 } }
+            }
+            transition={{ duration: 0.5, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute bottom-[max(2rem,env(safe-area-inset-bottom))] z-20 flex items-center gap-2 rounded-full border border-gold/40 bg-wine-deep/90 px-4 py-2 text-xs tracking-wide text-gold-soft shadow-lg backdrop-blur-md"
+          >
+            <Volume2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>Turn up your volume for the full vibe</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }
