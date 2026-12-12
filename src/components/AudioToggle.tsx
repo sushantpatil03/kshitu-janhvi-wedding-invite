@@ -10,7 +10,7 @@ interface AudioToggleProps {
 }
 
 const AUDIO_SRC = "/audio/bg-music.mp3";
-const TARGET_VOLUME = 0.55;
+const TARGET_VOLUME = 0.8;
 
 /**
  * Plays the trimmed background MP3 track (/audio/bg-music.mp3) at a gentle volume.

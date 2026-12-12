@@ -98,6 +98,9 @@ export function EntryGate({ guestName, onOpen }: EntryGateProps) {
         <p className="mt-5 text-xs uppercase tracking-[0.24em] text-cream/75">
           Tap seal to open
         </p>
+        <p className="mt-1.5 text-[11px] italic tracking-wide text-gold-soft/75">
+          Best experienced with sound on
+        </p>
       </motion.div>
     </motion.div>
   );
