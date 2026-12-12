@@ -9,81 +9,91 @@ interface AudioToggleProps {
   visible: boolean;
 }
 
+const AUDIO_SRC = "/audio/bg-music.mp3";
+const TARGET_VOLUME = 0.55;
+
 /**
- * Generates a gentle, warm ambient tanpura-inspired harmonic drone using Web Audio API.
- * Zero external audio files required, works offline, and respects user gesture rules.
+ * Plays the trimmed background MP3 track (/audio/bg-music.mp3) at a gentle volume.
+ * Automatically pauses when the page loses focus or goes to the background (e.g. switching apps)
+ * and resumes when the user returns if sound is still enabled.
  */
 export function useAmbientAudio() {
-  const ctxRef = useRef<AudioContext | null>(null);
-  const masterGainRef = useRef<GainNode | null>(null);
-  const startedRef = useRef(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const shouldPlayRef = useRef(false);
+
+  const ensureAudio = () => {
+    if (typeof window === "undefined") return null;
+    if (!audioRef.current) {
+      const audio = new Audio(AUDIO_SRC);
+      audio.loop = true;
+      audio.preload = "none";
+      audio.volume = TARGET_VOLUME;
+      audioRef.current = audio;
+    }
+    return audioRef.current;
+  };
 
   const start = () => {
-    if (typeof window === "undefined") return;
-    const AudioCtx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext: typeof AudioContext })
-        .webkitAudioContext;
-    if (!AudioCtx) return;
-
-    if (!ctxRef.current) {
-      const ctx = new AudioCtx();
-      const master = ctx.createGain();
-      master.gain.setValueAtTime(0.0001, ctx.currentTime);
-
-      const filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(520, ctx.currentTime);
-      filter.Q.setValueAtTime(0.7, ctx.currentTime);
-
-      // Soft Sa - Pa - Sa (C#3, G#3, C#4) warm sine/triangle blend
-      const freqs = [138.59, 207.65, 277.18];
-      freqs.forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        const oscGain = ctx.createGain();
-        osc.type = idx === 1 ? "triangle" : "sine";
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        oscGain.gain.setValueAtTime(idx === 0 ? 0.35 : 0.18, ctx.currentTime);
-
-        osc.connect(oscGain);
-        oscGain.connect(filter);
-        osc.start();
+    shouldPlayRef.current = true;
+    const audio = ensureAudio();
+    if (!audio) return;
+    audio.volume = TARGET_VOLUME;
+    if (!document.hidden) {
+      void audio.play().catch(() => {
+        // Ignore autoplay rejections if browser blocks playback
       });
-
-      filter.connect(master);
-      master.connect(ctx.destination);
-
-      ctxRef.current = ctx;
-      masterGainRef.current = master;
-      startedRef.current = true;
-    }
-
-    if (ctxRef.current.state === "suspended") {
-      void ctxRef.current.resume();
-    }
-
-    if (masterGainRef.current && ctxRef.current) {
-      masterGainRef.current.gain.cancelScheduledValues(ctxRef.current.currentTime);
-      masterGainRef.current.gain.exponentialRampToValueAtTime(
-        0.045,
-        ctxRef.current.currentTime + 1.2
-      );
     }
   };
 
   const stop = () => {
-    if (!ctxRef.current || !masterGainRef.current) return;
-    masterGainRef.current.gain.cancelScheduledValues(ctxRef.current.currentTime);
-    masterGainRef.current.gain.exponentialRampToValueAtTime(
-      0.0001,
-      ctxRef.current.currentTime + 0.5
-    );
+    shouldPlayRef.current = false;
+    if (!audioRef.current) return;
+    audioRef.current.pause();
   };
 
   useEffect(() => {
+    const pauseForBackground = () => {
+      if (audioRef.current && !audioRef.current.paused) {
+        audioRef.current.pause();
+      }
+    };
+
+    const resumeIfActive = () => {
+      if (
+        shouldPlayRef.current &&
+        !document.hidden &&
+        document.hasFocus() &&
+        audioRef.current &&
+        audioRef.current.paused
+      ) {
+        void audioRef.current.play().catch(() => {});
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        pauseForBackground();
+      } else {
+        resumeIfActive();
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("pagehide", pauseForBackground);
+    window.addEventListener("blur", pauseForBackground);
+    window.addEventListener("focus", resumeIfActive);
+
     return () => {
-      if (ctxRef.current) {
-        void ctxRef.current.close();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("pagehide", pauseForBackground);
+      window.removeEventListener("blur", pauseForBackground);
+      window.removeEventListener("focus", resumeIfActive);
+
+      shouldPlayRef.current = false;
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.src = "";
+        audioRef.current = null;
       }
     };
   }, []);
