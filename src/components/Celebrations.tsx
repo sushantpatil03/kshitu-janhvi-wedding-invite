@@ -11,7 +11,7 @@ export function Celebrations() {
       <p className="text-xs uppercase tracking-[0.24em] text-rose">
         Schedule of Events
       </p>
-      <h2 className="font-script mt-1.5 text-4xl text-wine sm:text-5xl">
+      <h2 className="font-heading mt-1.5 text-4xl text-wine sm:text-5xl">
         The Celebrations
       </h2>
 
@@ -22,7 +22,7 @@ export function Celebrations() {
             className="flex flex-col justify-between rounded-2xl border border-line bg-card p-6 text-left shadow-[0_6px_24px_rgba(92,26,51,0.06)]"
           >
             <div>
-              <h3 className="font-script text-3xl text-wine">{ev.title}</h3>
+              <h3 className="font-heading text-3xl text-wine">{ev.title}</h3>
               <p className="mt-1 text-sm italic text-mute">{ev.subtitle}</p>
 
               <div className="mt-5 space-y-2.5 text-sm text-ink">

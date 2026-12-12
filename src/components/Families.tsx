@@ -10,7 +10,7 @@ export function Families() {
       <p className="text-xs uppercase tracking-[0.24em] text-rose">
         {WEDDING.blessingSub}
       </p>
-      <h2 className="font-script mt-1.5 text-4xl text-wine sm:text-5xl">
+      <h2 className="font-heading mt-1.5 text-4xl text-wine sm:text-5xl">
         With Love From Our Families
       </h2>
 

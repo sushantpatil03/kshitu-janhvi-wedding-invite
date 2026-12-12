@@ -51,8 +51,45 @@ body {
   overflow-x: hidden;
 }
 
-.font-script {
+.font-script,
+.font-couple {
   font-family: var(--font-pinyon), cursive;
+}
+
+.font-heading {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+}
+
+html[data-couple-font="great-vibes"] .font-couple {
+  font-family: var(--font-great-vibes), cursive;
+  font-style: normal;
+}
+html[data-couple-font="alex-brush"] .font-couple {
+  font-family: var(--font-alex-brush), cursive;
+  font-style: normal;
+}
+html[data-couple-font="cormorant-italic"] .font-couple {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+}
+
+html[data-heading-font="pinyon"] .font-heading {
+  font-family: var(--font-pinyon), cursive;
+  font-style: normal;
+  font-weight: 400;
+}
+html[data-heading-font="great-vibes"] .font-heading {
+  font-family: var(--font-great-vibes), cursive;
+  font-style: normal;
+  font-weight: 400;
+}
+html[data-heading-font="alex-brush"] .font-heading {
+  font-family: var(--font-alex-brush), cursive;
+  font-style: normal;
+  font-weight: 400;
 }
 
 .font-serif-editorial {

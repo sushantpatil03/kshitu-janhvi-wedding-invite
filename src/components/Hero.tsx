@@ -62,13 +62,13 @@ export function Hero({ guestName, revealed }: HeroProps) {
         </motion.p>
 
         {/* Personalized greeting + invite line */}
-        <motion.div {...item(0.4)} className="mt-4 space-y-1.5">
+        <motion.div {...item(0.4)} className="mt-4 space-y-2">
           {guestName && (
-            <p className="font-serif-editorial text-xl font-medium italic text-gold-soft sm:text-2xl">
+            <p className="font-serif-editorial mb-1 text-2xl font-medium italic text-gold-soft sm:text-3xl">
               Dear {guestName},
             </p>
           )}
-          <p className="text-sm leading-relaxed tracking-wide text-cream/85 sm:text-base">
+          <p className="mx-auto max-w-[19rem] px-2 text-sm leading-relaxed tracking-wide text-pretty text-cream/85 sm:max-w-sm sm:text-base">
             {WEDDING.inviteLine}
           </p>
         </motion.div>
@@ -77,21 +77,21 @@ export function Hero({ guestName, revealed }: HeroProps) {
         <div className="my-6 flex flex-col items-center">
           <motion.h1
             {...item(0.58)}
-            className="font-script text-[clamp(3.35rem,13vw,5.25rem)] leading-[1.02] text-cream drop-shadow-[0_4px_18px_rgba(0,0,0,0.28)]"
+            className="font-couple text-[clamp(3.35rem,13vw,5.25rem)] leading-[1.02] text-cream drop-shadow-[0_4px_18px_rgba(0,0,0,0.28)]"
           >
             {WEDDING.couple.first}
           </motion.h1>
 
           <motion.span
             {...item(0.74)}
-            className="font-script my-0.5 text-3xl text-gold-soft sm:text-4xl"
+            className="font-couple my-0.5 text-3xl text-gold-soft sm:text-4xl"
           >
             {WEDDING.couple.amp}
           </motion.span>
 
           <motion.span
             {...item(0.9)}
-            className="font-script text-[clamp(3.35rem,13vw,5.25rem)] leading-[1.02] text-cream drop-shadow-[0_4px_18px_rgba(0,0,0,0.28)]"
+            className="font-couple text-[clamp(3.35rem,13vw,5.25rem)] leading-[1.02] text-cream drop-shadow-[0_4px_18px_rgba(0,0,0,0.28)]"
           >
             {WEDDING.couple.second}
           </motion.span>

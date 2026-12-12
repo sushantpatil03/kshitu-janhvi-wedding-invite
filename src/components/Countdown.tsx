@@ -53,7 +53,7 @@ export function Countdown() {
       <p className="text-xs uppercase tracking-[0.24em] text-rose">
         Counting down to the Muhurat
       </p>
-      <h2 className="font-script mt-1.5 text-4xl text-wine sm:text-5xl">
+      <h2 className="font-heading mt-1.5 text-4xl text-wine sm:text-5xl">
         Until We Say I Do
       </h2>
 

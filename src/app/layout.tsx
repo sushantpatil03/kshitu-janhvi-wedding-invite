@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import {
+  Alex_Brush,
   Cormorant_Garamond,
+  Great_Vibes,
   Pinyon_Script,
   Tiro_Devanagari_Marathi,
 } from "next/font/google";
@@ -19,6 +21,20 @@ const pinyon = Pinyon_Script({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-pinyon",
+  display: "swap",
+});
+
+const greatVibes = Great_Vibes({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-great-vibes",
+  display: "swap",
+});
+
+const alexBrush = Alex_Brush({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-alex-brush",
   display: "swap",
 });
 
@@ -72,7 +88,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${pinyon.variable} ${tiroMarathi.variable} h-full`}
+      data-couple-font={WEDDING.fonts.coupleNames}
+      data-heading-font={WEDDING.fonts.sectionHeadings}
+      className={`${cormorant.variable} ${pinyon.variable} ${greatVibes.variable} ${alexBrush.variable} ${tiroMarathi.variable} h-full`}
     >
       <body className="min-h-full">{children}</body>
     </html>

@@ -1,3 +1,9 @@
+export type ScriptFontKey =
+  | "cormorant-italic"
+  | "great-vibes"
+  | "alex-brush"
+  | "pinyon";
+
 export interface WeddingEvent {
   id: string;
   title: string;
@@ -24,6 +30,12 @@ export interface DressCodeItem {
 }
 
 export const WEDDING = {
+  fonts: {
+    /** Switchable font for couple names: "pinyon" | "great-vibes" | "alex-brush" | "cormorant-italic" */
+    coupleNames: "pinyon" as ScriptFontKey,
+    /** Switchable font for section & event headings: "cormorant-italic" | "great-vibes" | "alex-brush" | "pinyon" */
+    sectionHeadings: "cormorant-italic" as ScriptFontKey,
+  },
   couple: {
     first: "Kshitij",
     second: "Janhavi",

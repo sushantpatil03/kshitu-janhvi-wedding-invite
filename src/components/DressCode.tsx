@@ -9,7 +9,7 @@ export function DressCode() {
       <p className="text-xs uppercase tracking-[0.24em] text-rose">
         What to Wear
       </p>
-      <h2 className="font-script mt-1.5 text-4xl text-wine sm:text-5xl">
+      <h2 className="font-heading mt-1.5 text-4xl text-wine sm:text-5xl">
         {WEDDING.dressCode.heading}
       </h2>
       <p className="mt-2 text-sm italic text-mute">

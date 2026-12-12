@@ -60,7 +60,7 @@ export function EntryGate({ guestName, onOpen }: EntryGateProps) {
 
         {guestName ? (
           <div className="mb-6 space-y-1">
-            <p className="font-script text-4xl text-cream sm:text-5xl">
+            <p className="font-couple text-4xl text-cream sm:text-5xl">
               Dear {guestName},
             </p>
             <p className="text-base italic tracking-wide text-cream/85 sm:text-lg">
@@ -73,7 +73,7 @@ export function EntryGate({ guestName, onOpen }: EntryGateProps) {
           </p>
         )}
 
-        <h1 className="font-script mb-8 text-5xl leading-none text-gold-soft sm:text-6xl">
+        <h1 className="font-couple mb-8 text-5xl leading-none text-gold-soft sm:text-6xl">
           {WEDDING.couple.first} {WEDDING.couple.amp} {WEDDING.couple.second}
         </h1>
 
@@ -90,7 +90,7 @@ export function EntryGate({ guestName, onOpen }: EntryGateProps) {
             aria-hidden="true"
             className="animate-soft-pulse absolute -inset-2.5 rounded-full border border-gold/35"
           />
-          <span className="font-script text-2xl tracking-wider text-gold-soft">
+          <span className="font-couple text-2xl tracking-wider text-gold-soft">
             {WEDDING.couple.first[0]} &amp; {WEDDING.couple.second[0]}
           </span>
         </motion.button>

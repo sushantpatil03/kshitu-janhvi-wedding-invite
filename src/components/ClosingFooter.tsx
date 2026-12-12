@@ -7,7 +7,7 @@ export function ClosingFooter() {
       <FallingPetals count={7} />
 
       <div className="relative z-20">
-        <p className="font-script text-4xl text-gold-soft sm:text-5xl">
+        <p className="font-heading text-4xl text-gold-soft sm:text-5xl">
           {WEDDING.closing.title}
         </p>
         <p className="mx-auto mt-3 max-w-sm text-sm italic leading-relaxed text-cream/80 sm:text-base">

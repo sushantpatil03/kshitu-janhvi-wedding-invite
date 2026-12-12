@@ -45,7 +45,7 @@ export function CoupleSpotlight() {
             <p className="text-[11px] uppercase tracking-[0.28em] text-gold-soft/90">
               Together in Every Light
             </p>
-            <h2 className="font-script mt-2 text-4xl leading-none text-cream drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] sm:text-5xl">
+            <h2 className="font-couple mt-2 text-4xl leading-none text-cream drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] sm:text-5xl">
               {WEDDING.couple.first} {WEDDING.couple.amp} {WEDDING.couple.second}
             </h2>
             <p className="mt-2.5 max-w-xs text-sm italic leading-relaxed text-cream/85 drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)] sm:text-base">
