@@ -1,10 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { WEDDING } from "@/data/wedding";
+import ganpatiImg from "@/data/img/ganpati-bappa-transperent-bg.png";
 import { ToranGarland } from "./ToranGarland";
 import { SwayingLanterns } from "./SwayingLanterns";
+import { FallingPetals } from "./FallingPetals";
 
 interface HeroProps {
   guestName: string | null;
@@ -26,21 +29,40 @@ export function Hero({ guestName, revealed }: HeroProps) {
         };
 
   return (
-    <header className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_38%,#7d2a49_0%,#5c1a33_54%,#3e0f22_100%)] px-6 pb-16 pt-28 text-center text-cream">
+    <header className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_38%,#7d2a49_0%,#5c1a33_54%,#3e0f22_100%)] px-6 pb-16 pt-24 text-center text-cream">
       <ToranGarland />
       <SwayingLanterns />
+      <FallingPetals count={10} />
 
       <div className="relative z-20 flex max-w-md flex-col items-center">
+        {/* Ganpati Bappa with soft golden halo */}
+        <motion.div
+          {...item(0.08)}
+          className="relative mb-3 flex items-center justify-center"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute h-24 w-24 rounded-full bg-[radial-gradient(circle,rgba(251,210,122,0.34)_0%,rgba(232,163,61,0.08)_58%,transparent_75%)] blur-md sm:h-28 sm:w-28"
+          />
+          <Image
+            src={ganpatiImg}
+            alt="Lord Ganesha"
+            priority
+            sizes="(max-width: 640px) 84px, 96px"
+            className="relative h-20 w-20 object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.38)] sm:h-24 sm:w-24"
+          />
+        </motion.div>
+
         {/* Blessing */}
         <motion.p
-          {...item(0.15)}
+          {...item(0.22)}
           className="text-xs tracking-[0.24em] text-gold-soft/90 uppercase"
         >
           {WEDDING.blessing}
         </motion.p>
 
         {/* Personalized greeting + invite line */}
-        <motion.div {...item(0.35)} className="mt-5 space-y-1.5">
+        <motion.div {...item(0.4)} className="mt-4 space-y-1.5">
           {guestName && (
             <p className="font-serif-editorial text-xl font-medium italic text-gold-soft sm:text-2xl">
               Dear {guestName},
@@ -52,23 +74,23 @@ export function Hero({ guestName, revealed }: HeroProps) {
         </motion.div>
 
         {/* Couple names */}
-        <div className="my-7 flex flex-col items-center">
+        <div className="my-6 flex flex-col items-center">
           <motion.h1
-            {...item(0.55)}
+            {...item(0.58)}
             className="font-script text-[clamp(3.35rem,13vw,5.25rem)] leading-[1.02] text-cream drop-shadow-[0_4px_18px_rgba(0,0,0,0.28)]"
           >
             {WEDDING.couple.first}
           </motion.h1>
 
           <motion.span
-            {...item(0.72)}
+            {...item(0.74)}
             className="font-script my-0.5 text-3xl text-gold-soft sm:text-4xl"
           >
             {WEDDING.couple.amp}
           </motion.span>
 
           <motion.span
-            {...item(0.88)}
+            {...item(0.9)}
             className="font-script text-[clamp(3.35rem,13vw,5.25rem)] leading-[1.02] text-cream drop-shadow-[0_4px_18px_rgba(0,0,0,0.28)]"
           >
             {WEDDING.couple.second}
@@ -86,7 +108,7 @@ export function Hero({ guestName, revealed }: HeroProps) {
         {/* Venue */}
         <motion.p
           {...item(1.25)}
-          className="mt-4 text-sm tracking-wide text-cream/85 sm:text-base"
+          className="mt-3.5 text-sm tracking-wide text-cream/85 sm:text-base"
         >
           {WEDDING.venueShort}
         </motion.p>
@@ -96,7 +118,7 @@ export function Hero({ guestName, revealed }: HeroProps) {
       <motion.a
         href="#countdown"
         {...item(1.45)}
-        className="absolute bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-20 flex flex-col items-center gap-1 text-[11px] uppercase tracking-[0.24em] text-cream/65 transition-colors hover:text-gold-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+        className="absolute bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-20 flex flex-col items-center gap-1 text-[11px] uppercase tracking-[0.24em] text-cream/65 transition-colors hover:text-gold-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
       >
         <span>Scroll for details</span>
         <ChevronDown className="h-4 w-4 animate-bounce" aria-hidden="true" />
