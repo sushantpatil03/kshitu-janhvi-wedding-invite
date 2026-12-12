@@ -77,9 +77,9 @@ export const WEDDING = {
     {
       id: "haldi",
       title: "Haldi",
-      subtitle: "An auspicious morning of turmeric & joy",
+      subtitle: "An auspicious evening of turmeric & joy",
       date: "Sunday, 3 January 2027",
-      time: "Morning onwards",
+      time: "Evening onwards",
       venue: "Aditya Lawns",
       address: "Bhadgaon, Maharashtra",
       mapsUrl: "https://maps.google.com/?q=Aditya+Lawns+Bhadgaon",
