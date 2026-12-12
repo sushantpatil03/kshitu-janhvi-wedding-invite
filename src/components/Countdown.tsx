@@ -54,7 +54,7 @@ export function Countdown() {
         Counting down to the Muhurat
       </p>
       <h2 className="font-heading mt-1.5 text-4xl text-wine sm:text-5xl">
-        Until We Say I Do
+        Until the Antarpat Drops
       </h2>
 
       {timeLeft?.passed ? (
