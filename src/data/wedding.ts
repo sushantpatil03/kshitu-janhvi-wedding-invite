@@ -42,13 +42,13 @@ export const WEDDING = {
       side: "Groom",
       label: "Groom's Family",
       parents: "Smt. Surekha & Shri Sudarshan",
-      hometown: "Jalgaon, Maharashtra",
+      hometown: "and Behre Parivar",
     },
     {
       side: "Bride",
       label: "Bride's Family",
       parents: "Smt. Bhagyashree & Shri Satish",
-      hometown: "Pune, Maharashtra",
+      hometown: "and Jadhav Parivar",
     },
   ] satisfies FamilySide[],
   events: [
