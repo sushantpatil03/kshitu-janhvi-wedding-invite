@@ -47,7 +47,9 @@ export function Celebrations() {
                   />
                   <div>
                     <p className="font-medium">{ev.venue}</p>
-                    <p className="text-xs text-mute">{ev.address}</p>
+                    {ev.address && (
+                      <p className="text-xs text-mute">{ev.address}</p>
+                    )}
                   </div>
                 </div>
               </div>
