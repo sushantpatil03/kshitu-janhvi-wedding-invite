@@ -53,6 +53,7 @@ When sharing a wedding invite across both **friends** and **family elders**, one
 | `dc` | `false` | Hides the **Dress Code** section |
 | `img` | `v2` | Keeps the firecracker photo and swaps the 2 bottom photos (plus the WhatsApp/Instagram link preview `og:image`) to the formal traditional photos in `src/data/img/v2/` |
 | `sound` | `off` | Disables background audio completely and hides both the top-right **Sound On** capsule and the initial volume toast |
+| `lang` | `marathi` | Switches the entire invitation copy, numerals, and typography to Marathi (`Tiro Devanagari Marathi`) |
 | `wlc` | `off` | Skips the opening welcome/seal screen and opens directly onto the main invitation |
 | `c` | `false` | Hides the bottom footer credit line |
 
@@ -89,6 +90,7 @@ src/
 │   └── WeddingInvite.tsx    # Main client orchestrator reading URL flags
 ├── data/
 │   ├── img/                 # Ganpati Bappa PNG, default photos & `v2/` formal photos
+│   ├── locales.ts           # English & Marathi (`?lang=marathi`) localized content
 │   └── wedding.ts           # Single source of truth for all content & fonts
 └── lib/
     └── guest.ts             # Sanitizes & formats `?name=` query params

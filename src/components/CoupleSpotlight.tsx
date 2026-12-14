@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { WEDDING } from "@/data/wedding";
+import type { InviteContent } from "@/data/locales";
 import sparklersImg from "@/data/img/IMG-20261212-WA0037.jpg";
 import archImg from "@/data/img/IMG-20261212-WA0045.jpg";
 import beachImg from "@/data/img/IMG-20261212-WA0041.jpg";
@@ -14,10 +14,12 @@ import { OrnamentDivider } from "./OrnamentDivider";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 interface CoupleSpotlightProps {
+  content: InviteContent;
   imageVariant?: "default" | "v2";
 }
 
 export function CoupleSpotlight({
+  content,
   imageVariant = "default",
 }: CoupleSpotlightProps) {
   const prefersReduced = useReducedMotion();
@@ -26,8 +28,8 @@ export function CoupleSpotlight({
   const rightPhoto = imageVariant === "v2" ? formalCloseImg : beachImg;
   const leftAlt =
     imageVariant === "v2"
-      ? "Kshitij and Janhvi in traditional formal attire"
-      : "Kshitij and Janhvi beneath a warm stone archway";
+      ? "Kshitij and Janhavi in traditional formal attire"
+      : "Kshitij and Janhavi beneath a warm stone archway";
   const rightAlt =
     imageVariant === "v2"
       ? "Kshitij and Janhvi smiling together in traditional attire"
@@ -62,13 +64,13 @@ export function CoupleSpotlight({
             className="absolute inset-x-0 top-0 flex flex-col items-center px-6 pt-9 text-center text-cream sm:pt-12"
           >
             <p className="text-[11px] uppercase tracking-[0.28em] text-gold-soft/90">
-              Together in Every Light
+              {content.spotlight.eyebrow}
             </p>
             <h2 className="font-couple mt-2 text-4xl leading-none text-cream drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] sm:text-5xl">
-              {WEDDING.couple.first} {WEDDING.couple.amp} {WEDDING.couple.second}
+              {content.couple.first} {content.couple.amp} {content.couple.second}
             </h2>
             <p className="mt-2.5 max-w-xs text-sm italic leading-relaxed text-cream/85 drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)] sm:text-base">
-              Two hearts, one promise — counting the moments until we celebrate with you.
+              {content.spotlight.caption}
             </p>
           </motion.div>
         </div>

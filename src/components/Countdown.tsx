@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { WEDDING } from "@/data/wedding";
+import type { InviteContent } from "@/data/locales";
 import { RevealSection } from "./RevealSection";
 import { OrnamentDivider } from "./OrnamentDivider";
 
@@ -11,6 +11,12 @@ interface TimeLeft {
   minutes: number;
   seconds: number;
   passed: boolean;
+}
+
+const DEVANAGARI_DIGITS = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
+
+function toMarathiDigits(value: string): string {
+  return value.replace(/\d/g, (d) => DEVANAGARI_DIGITS[Number(d)] ?? d);
 }
 
 function getTimeLeft(targetIso: string): TimeLeft {
@@ -31,35 +37,50 @@ function pad(n: number): string {
   return String(n).padStart(2, "0");
 }
 
-export function Countdown() {
+export function Countdown({ content }: { content: InviteContent }) {
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
   useEffect(() => {
-    const update = () => setTimeLeft(getTimeLeft(WEDDING.targetIso));
+    const update = () => setTimeLeft(getTimeLeft(content.targetIso));
     update();
     const timer = window.setInterval(update, 1000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [content.targetIso]);
+
+  const fmt = (val: string) =>
+    content.lang === "mr" ? toMarathiDigits(val) : val;
 
   const units = [
-    { label: "Days", value: timeLeft ? String(timeLeft.days) : "--" },
-    { label: "Hours", value: timeLeft ? pad(timeLeft.hours) : "--" },
-    { label: "Minutes", value: timeLeft ? pad(timeLeft.minutes) : "--" },
-    { label: "Seconds", value: timeLeft ? pad(timeLeft.seconds) : "--" },
+    {
+      label: content.countdown.labels.days,
+      value: timeLeft ? fmt(String(timeLeft.days)) : "--",
+    },
+    {
+      label: content.countdown.labels.hours,
+      value: timeLeft ? fmt(pad(timeLeft.hours)) : "--",
+    },
+    {
+      label: content.countdown.labels.minutes,
+      value: timeLeft ? fmt(pad(timeLeft.minutes)) : "--",
+    },
+    {
+      label: content.countdown.labels.seconds,
+      value: timeLeft ? fmt(pad(timeLeft.seconds)) : "--",
+    },
   ];
 
   return (
     <RevealSection id="countdown" className="px-5 py-12 text-center sm:px-10">
       <p className="text-xs uppercase tracking-[0.24em] text-rose">
-        Counting down to the Muhurat
+        {content.countdown.eyebrow}
       </p>
       <h2 className="font-heading mt-1.5 text-4xl text-wine sm:text-5xl">
-        Until the Antarpat Drops
+        {content.countdown.heading}
       </h2>
 
       {timeLeft?.passed ? (
         <p className="mt-6 text-lg italic text-mute">
-          The celebrations have begun!
+          {content.countdown.started}
         </p>
       ) : (
         <div

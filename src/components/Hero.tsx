@@ -3,21 +3,23 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import { WEDDING } from "@/data/wedding";
+import type { InviteContent } from "@/data/locales";
 import ganpatiImg from "@/data/img/ganpati-bappa-transperent-bg.png";
 import { ToranGarland } from "./ToranGarland";
 import { SwayingLanterns } from "./SwayingLanterns";
 import { FallingPetals } from "./FallingPetals";
 
 interface HeroProps {
+  content: InviteContent;
   guestName: string | null;
   revealed: boolean;
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function Hero({ guestName, revealed }: HeroProps) {
+export function Hero({ content, guestName, revealed }: HeroProps) {
   const prefersReduced = useReducedMotion();
+  const isMarathi = content.lang === "mr";
 
   const item = (delay: number) =>
     prefersReduced
@@ -58,18 +60,18 @@ export function Hero({ guestName, revealed }: HeroProps) {
           {...item(0.22)}
           className="font-marathi text-base tracking-[0.06em] text-gold-soft/95 sm:text-lg"
         >
-          {WEDDING.blessing}
+          {content.blessing}
         </motion.p>
 
         {/* Personalized greeting + invite line */}
         <motion.div {...item(0.4)} className="mt-4 space-y-2">
           {guestName && (
             <p className="font-serif-editorial mb-1 text-2xl font-medium italic text-gold-soft sm:text-3xl">
-              Dear {guestName},
+              {content.hero.dearPrefix} {guestName},
             </p>
           )}
           <p className="mx-auto max-w-[19rem] px-2 text-sm leading-relaxed tracking-wide text-pretty text-cream/85 sm:max-w-sm sm:text-base">
-            {WEDDING.inviteLine}
+            {content.hero.inviteLine}
           </p>
         </motion.div>
 
@@ -77,23 +79,33 @@ export function Hero({ guestName, revealed }: HeroProps) {
         <div className="my-6 flex flex-col items-center">
           <motion.h1
             {...item(0.58)}
-            className="font-couple text-[clamp(3.35rem,13vw,5.25rem)] leading-[1.02] text-cream drop-shadow-[0_4px_18px_rgba(0,0,0,0.28)]"
+            className={`font-couple text-cream drop-shadow-[0_4px_18px_rgba(0,0,0,0.28)] ${
+              isMarathi
+                ? "text-[clamp(2.75rem,11vw,4.25rem)] leading-[1.22]"
+                : "text-[clamp(3.35rem,13vw,5.25rem)] leading-[1.02]"
+            }`}
           >
-            {WEDDING.couple.first}
+            {content.couple.first}
           </motion.h1>
 
           <motion.span
             {...item(0.74)}
-            className="font-couple my-0.5 text-3xl text-gold-soft sm:text-4xl"
+            className={`font-couple my-0.5 text-gold-soft ${
+              isMarathi ? "text-xl sm:text-2xl" : "text-3xl sm:text-4xl"
+            }`}
           >
-            {WEDDING.couple.amp}
+            {content.couple.amp}
           </motion.span>
 
           <motion.span
             {...item(0.9)}
-            className="font-couple text-[clamp(3.35rem,13vw,5.25rem)] leading-[1.02] text-cream drop-shadow-[0_4px_18px_rgba(0,0,0,0.28)]"
+            className={`font-couple text-cream drop-shadow-[0_4px_18px_rgba(0,0,0,0.28)] ${
+              isMarathi
+                ? "text-[clamp(2.75rem,11vw,4.25rem)] leading-[1.22]"
+                : "text-[clamp(3.35rem,13vw,5.25rem)] leading-[1.02]"
+            }`}
           >
-            {WEDDING.couple.second}
+            {content.couple.second}
           </motion.span>
         </div>
 
@@ -102,7 +114,7 @@ export function Hero({ guestName, revealed }: HeroProps) {
           {...item(1.1)}
           className="rounded-full border border-gold/65 bg-wine-deep/45 px-6 py-2 text-sm tracking-[0.16em] text-gold-soft uppercase backdrop-blur-sm sm:text-base"
         >
-          {WEDDING.dateDisplay}
+          {content.hero.dateDisplay}
         </motion.div>
 
         {/* Venue */}
@@ -110,7 +122,7 @@ export function Hero({ guestName, revealed }: HeroProps) {
           {...item(1.25)}
           className="mt-3.5 text-sm tracking-wide text-cream/85 sm:text-base"
         >
-          {WEDDING.venueShort}
+          {content.hero.venueShort}
         </motion.p>
       </div>
 
@@ -120,7 +132,7 @@ export function Hero({ guestName, revealed }: HeroProps) {
         {...item(1.45)}
         className="absolute bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-20 flex flex-col items-center gap-1 text-[11px] uppercase tracking-[0.24em] text-cream/65 transition-colors hover:text-gold-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
       >
-        <span>Scroll for details</span>
+        <span>{content.hero.scrollHint}</span>
         <ChevronDown className="h-4 w-4 animate-bounce" aria-hidden="true" />
       </motion.a>
     </header>

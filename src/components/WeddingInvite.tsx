@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence } from "framer-motion";
 import { formatGuestName } from "@/lib/guest";
+import { getInviteContent } from "@/data/locales";
 import { EntryGate } from "./EntryGate";
 import { AudioToggle, useAmbientAudio } from "./AudioToggle";
 import { Hero } from "./Hero";
@@ -22,6 +23,8 @@ export function WeddingInvite() {
   const soundOff = searchParams.get("sound") === "off";
   const showCredits = searchParams.get("c") !== "false";
   const skipWelcome = searchParams.get("wlc") === "off";
+  const lang = searchParams.get("lang") === "marathi" ? "mr" : "en";
+  const content = getInviteContent(lang);
 
   const [isOpen, setIsOpen] = useState(skipWelcome);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -47,10 +50,11 @@ export function WeddingInvite() {
   };
 
   return (
-    <div className="min-h-screen bg-wine-deep">
+    <div data-lang={lang} className="min-h-screen bg-wine-deep">
       <AnimatePresence>
         {!isOpen && (
           <EntryGate
+            content={content}
             guestName={guestName}
             soundOff={soundOff}
             onOpen={handleOpen}
@@ -63,18 +67,19 @@ export function WeddingInvite() {
           isPlaying={isPlaying}
           onToggle={handleToggleAudio}
           visible={isOpen}
+          labels={content.audio}
         />
       )}
 
       {/* Centered editorial container: full width on mobile, framed ~720px on desktop */}
       <main className="mx-auto min-h-screen w-full max-w-[720px] bg-bg shadow-[0_0_80px_rgba(0,0,0,0.45)] md:border-x md:border-gold/25">
-        <Hero guestName={guestName} revealed={isOpen} />
-        <Countdown />
-        <CoupleSpotlight imageVariant={imageVariant} />
-        <Families />
-        <Celebrations />
-        {showDressCode && <DressCode />}
-        <ClosingFooter showCredits={showCredits} />
+        <Hero content={content} guestName={guestName} revealed={isOpen} />
+        <Countdown content={content} />
+        <CoupleSpotlight content={content} imageVariant={imageVariant} />
+        <Families content={content} />
+        <Celebrations content={content} />
+        {showDressCode && <DressCode content={content} />}
+        <ClosingFooter content={content} showCredits={showCredits} />
       </main>
     </div>
   );

@@ -101,6 +101,25 @@ html[data-heading-font="alex-brush"] .font-heading {
   font-family: var(--font-marathi), serif;
 }
 
+/* Marathi mode: preserve aesthetics with Tiro Devanagari Marathi & unbroken shirorekha */
+[data-lang="mr"] {
+  font-family: var(--font-marathi), serif;
+}
+
+[data-lang="mr"] .font-couple,
+[data-lang="mr"] .font-heading,
+[data-lang="mr"] .font-serif-editorial {
+  font-family: var(--font-marathi), serif !important;
+  font-style: normal !important;
+  line-height: 1.24;
+  letter-spacing: 0.01em;
+}
+
+[data-lang="mr"] .uppercase {
+  text-transform: none;
+  letter-spacing: 0.03em;
+}
+
 /* Gentle lantern sway — GPU-only transform */
 @keyframes lantern-sway {
   0%,

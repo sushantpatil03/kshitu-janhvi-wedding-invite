@@ -7,6 +7,10 @@ interface AudioToggleProps {
   isPlaying: boolean;
   onToggle: () => void;
   visible: boolean;
+  labels?: {
+    on: string;
+    off: string;
+  };
 }
 
 const AUDIO_SRC = "/audio/bg-music.mp3";
@@ -101,7 +105,12 @@ export function useAmbientAudio() {
   return { start, stop };
 }
 
-export function AudioToggle({ isPlaying, onToggle, visible }: AudioToggleProps) {
+export function AudioToggle({
+  isPlaying,
+  onToggle,
+  visible,
+  labels = { on: "Sound On", off: "Muted" },
+}: AudioToggleProps) {
   if (!visible) return null;
 
   return (
@@ -114,12 +123,12 @@ export function AudioToggle({ isPlaying, onToggle, visible }: AudioToggleProps) 
       {isPlaying ? (
         <>
           <Volume2 className="h-3.5 w-3.5 text-gold-soft" aria-hidden="true" />
-          <span>Sound On</span>
+          <span>{labels.on}</span>
         </>
       ) : (
         <>
           <VolumeX className="h-3.5 w-3.5 text-cream/70" aria-hidden="true" />
-          <span className="text-cream/80">Muted</span>
+          <span className="text-cream/80">{labels.off}</span>
         </>
       )}
     </button>

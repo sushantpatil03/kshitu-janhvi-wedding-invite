@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Volume2 } from "lucide-react";
-import { WEDDING } from "@/data/wedding";
+import type { InviteContent } from "@/data/locales";
 import { OrnamentDivider } from "./OrnamentDivider";
 
 interface EntryGateProps {
+  content: InviteContent;
   guestName: string | null;
   soundOff?: boolean;
   onOpen: (withSound: boolean) => void;
@@ -40,6 +41,7 @@ function CornerFlourish({ className = "" }: { className?: string }) {
 }
 
 export function EntryGate({
+  content,
   guestName,
   soundOff = false,
   onOpen,
@@ -95,7 +97,7 @@ export function EntryGate({
         }}
         className="absolute right-6 top-[max(1.25rem,env(safe-area-inset-top))] z-10 rounded-full border border-cream/25 bg-wine-deep/40 px-3.5 py-1 text-xs uppercase tracking-[0.18em] text-cream/80 transition-colors hover:border-gold/60 hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
       >
-        Skip
+        {content.entry.skip}
       </button>
 
       {/* Center invitation card */}
@@ -106,14 +108,14 @@ export function EntryGate({
         className="relative flex max-w-sm flex-col items-center"
       >
         <p className="font-marathi mb-5 text-sm tracking-[0.06em] text-gold-soft/95 sm:text-base">
-          {WEDDING.blessing}
+          {content.blessing}
         </p>
 
         {/* Focal guest greeting — crisp, upright, regal */}
         {guestName ? (
           <div className="mb-3 flex flex-col items-center">
             <span className="text-[11px] uppercase tracking-[0.32em] text-gold-soft/85">
-              Dear
+              {content.entry.dearEyebrow}
             </span>
             <h1 className="font-serif-editorial mt-1.5 text-3xl font-semibold tracking-wide text-cream drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)] sm:text-4xl">
               {guestName},
@@ -122,23 +124,23 @@ export function EntryGate({
         ) : (
           <div className="mb-3 flex flex-col items-center">
             <span className="text-[11px] uppercase tracking-[0.32em] text-gold-soft/85">
-              Cordially Inviting You
+              {content.entry.cordiallyEyebrow}
             </span>
-            <h1 className="font-serif-editorial mt-1.5 text-3xl font-semibold tracking-wide text-cream sm:text-4xl">
-              You Are Invited
+            <h1 className="font-serif-editorial mt-1.5 text-2xl font-semibold tracking-wide text-cream sm:text-3xl">
+              {content.entry.youAreInvited}
             </h1>
           </div>
         )}
 
         <p className="max-w-[17rem] text-sm leading-relaxed tracking-wide text-pretty text-cream/80 sm:text-base">
-          to celebrate the wedding of
+          {content.entry.toCelebrate}
         </p>
 
         <OrnamentDivider className="my-5" />
 
         {/* Couple names — secondary to the guest greeting on this card */}
         <p className="font-heading mb-8 text-4xl leading-none text-gold-soft sm:text-5xl">
-          {WEDDING.couple.first} {WEDDING.couple.amp} {WEDDING.couple.second}
+          {content.couple.first} {content.couple.amp} {content.couple.second}
         </p>
 
         {/* Refined matte wax-and-gold medallion seal */}
@@ -162,8 +164,14 @@ export function EntryGate({
             aria-hidden="true"
             className="h-full w-full drop-shadow-[0_10px_24px_rgba(0,0,0,0.45)]"
           >
-            {/* Scalloped matte wax edge */}
-            <circle cx="50" cy="50" r="46" fill="#4a1228" stroke="#e8a33d" strokeWidth="1.5" />
+            <circle
+              cx="50"
+              cy="50"
+              r="46"
+              fill="#4a1228"
+              stroke="#e8a33d"
+              strokeWidth="1.5"
+            />
             <circle
               cx="50"
               cy="50"
@@ -174,15 +182,29 @@ export function EntryGate({
               strokeDasharray="2 2"
               opacity="0.85"
             />
-            <circle cx="50" cy="50" r="34" fill="none" stroke="#e8a33d" strokeWidth="1" opacity="0.65" />
+            <circle
+              cx="50"
+              cy="50"
+              r="34"
+              fill="none"
+              stroke="#e8a33d"
+              strokeWidth="1"
+              opacity="0.65"
+            />
           </svg>
-          <span className="font-serif-editorial absolute text-lg font-semibold tracking-[0.14em] text-gold-soft">
-            {WEDDING.couple.first[0]} &amp; {WEDDING.couple.second[0]}
+          <span
+            className={`font-serif-editorial absolute font-semibold text-gold-soft ${
+              content.lang === "mr"
+                ? "text-sm tracking-normal"
+                : "text-lg tracking-[0.14em]"
+            }`}
+          >
+            {content.couple.monogram}
           </span>
         </motion.button>
 
         <p className="mt-4 text-[11px] uppercase tracking-[0.26em] text-cream/70">
-          Tap anywhere to open
+          {content.entry.tapPrompt}
         </p>
       </motion.div>
 
@@ -203,7 +225,7 @@ export function EntryGate({
             className="pointer-events-none absolute bottom-[max(2rem,env(safe-area-inset-bottom))] z-20 flex items-center gap-2 rounded-full border border-gold/40 bg-wine-deep/90 px-4 py-2 text-xs tracking-wide text-gold-soft shadow-lg backdrop-blur-md"
           >
             <Volume2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Turn up your volume for the full vibe</span>
+            <span>{content.entry.volumeToast}</span>
           </motion.div>
         )}
       </AnimatePresence>

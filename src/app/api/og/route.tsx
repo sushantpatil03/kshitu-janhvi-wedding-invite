@@ -6,6 +6,8 @@ import { WEDDING } from "@/data/wedding";
 
 export function GET(request: NextRequest) {
   const variant = request.nextUrl.searchParams.get("img");
+  const isMarathi = request.nextUrl.searchParams.get("lang") === "marathi";
+
   const photoBuffer =
     variant === "v2"
       ? readFileSync(
@@ -20,6 +22,30 @@ export function GET(request: NextRequest) {
         );
   const photoDataUrl = `data:image/jpeg;base64,${photoBuffer.toString("base64")}`;
 
+  const marathiFont = isMarathi
+    ? readFileSync(
+        join(
+          process.cwd(),
+          "src/data/fonts",
+          "TiroDevanagariMarathi-Regular.ttf"
+        )
+      )
+    : null;
+
+  const copy = isMarathi
+    ? {
+        eyebrow: "शुभमंगल निमंत्रण",
+        couple: "क्षितिज आणि जान्हवी",
+        date: "सोमवार, ४ जानेवारी २०२७",
+        venue: "आदित्य लॉन्स, भडगाव",
+      }
+    : {
+        eyebrow: "Wedding Invitation",
+        couple: `${WEDDING.couple.first} & ${WEDDING.couple.second}`,
+        date: WEDDING.dateDisplay,
+        venue: WEDDING.venueShort,
+      };
+
   return new ImageResponse(
     (
       <div
@@ -33,7 +59,7 @@ export function GET(request: NextRequest) {
             "radial-gradient(circle at 65% 40%, #7d2a49 0%, #5c1a33 55%, #3e0f22 100%)",
           color: "#fbe6d0",
           padding: "36px",
-          fontFamily: "Georgia, serif",
+          fontFamily: isMarathi ? "TiroDevanagariMarathi" : "Georgia, serif",
           position: "relative",
         }}
       >
@@ -88,27 +114,27 @@ export function GET(request: NextRequest) {
           <div
             style={{
               display: "flex",
-              fontSize: 20,
-              letterSpacing: "0.24em",
-              textTransform: "uppercase",
+              fontSize: isMarathi ? 24 : 20,
+              letterSpacing: isMarathi ? "0.02em" : "0.24em",
+              textTransform: isMarathi ? "none" : "uppercase",
               color: "#fbd27a",
               marginBottom: 18,
             }}
           >
-            Wedding Invitation
+            {copy.eyebrow}
           </div>
 
           <div
             style={{
               display: "flex",
-              fontSize: 74,
-              fontStyle: "italic",
+              fontSize: isMarathi ? 60 : 74,
+              fontStyle: isMarathi ? "normal" : "italic",
               color: "#fbe6d0",
-              lineHeight: 1.05,
+              lineHeight: isMarathi ? 1.2 : 1.05,
               marginBottom: 24,
             }}
           >
-            {`${WEDDING.couple.first} & ${WEDDING.couple.second}`}
+            {copy.couple}
           </div>
 
           <div
@@ -122,7 +148,7 @@ export function GET(request: NextRequest) {
               marginBottom: 18,
             }}
           >
-            {WEDDING.dateDisplay}
+            {copy.date}
           </div>
 
           <div
@@ -132,7 +158,7 @@ export function GET(request: NextRequest) {
               color: "rgba(251, 230, 208, 0.88)",
             }}
           >
-            {WEDDING.venueShort}
+            {copy.venue}
           </div>
         </div>
       </div>
@@ -140,6 +166,18 @@ export function GET(request: NextRequest) {
     {
       width: 1200,
       height: 630,
+      ...(marathiFont
+        ? {
+            fonts: [
+              {
+                name: "TiroDevanagariMarathi",
+                data: marathiFont,
+                style: "normal",
+                weight: 400,
+              },
+            ],
+          }
+        : {}),
     }
   );
 }

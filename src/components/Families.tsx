@@ -1,21 +1,21 @@
 "use client";
 
-import { WEDDING } from "@/data/wedding";
+import type { InviteContent } from "@/data/locales";
 import { RevealSection } from "./RevealSection";
 import { OrnamentDivider } from "./OrnamentDivider";
 
-export function Families() {
+export function Families({ content }: { content: InviteContent }) {
   return (
     <RevealSection id="families" className="px-5 py-8 text-center sm:px-10">
       <p className="text-xs uppercase tracking-[0.24em] text-rose">
-        {WEDDING.blessingSub}
+        {content.families.eyebrow}
       </p>
       <h2 className="font-heading mt-1.5 text-4xl text-wine sm:text-5xl">
-        With Love From Our Families
+        {content.families.heading}
       </h2>
 
       <div className="mx-auto mt-7 grid max-w-xl gap-4 sm:grid-cols-2">
-        {WEDDING.families.map((fam) => (
+        {content.families.items.map((fam) => (
           <div
             key={fam.side}
             className="rounded-2xl border border-line bg-card px-5 py-6 shadow-[0_4px_20px_rgba(92,26,51,0.05)]"
