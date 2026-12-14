@@ -22,29 +22,11 @@ export function GET(request: NextRequest) {
         );
   const photoDataUrl = `data:image/jpeg;base64,${photoBuffer.toString("base64")}`;
 
-  const marathiFont = isMarathi
-    ? readFileSync(
-        join(
-          process.cwd(),
-          "src/data/fonts",
-          "TiroDevanagariMarathi-Regular.ttf"
-        )
-      )
+  const marathiTextDataUrl = isMarathi
+    ? `data:image/png;base64,${readFileSync(
+        join(process.cwd(), "src/data/fonts", "og-marathi-text.png")
+      ).toString("base64")}`
     : null;
-
-  const copy = isMarathi
-    ? {
-        eyebrow: "शुभमंगल निमंत्रण",
-        couple: "क्षितिज आणि जान्हवी",
-        date: "सोमवार, ४ जानेवारी २०२७",
-        venue: "आदित्य लॉन्स, भडगाव",
-      }
-    : {
-        eyebrow: "Wedding Invitation",
-        couple: `${WEDDING.couple.first} & ${WEDDING.couple.second}`,
-        date: WEDDING.dateDisplay,
-        venue: WEDDING.venueShort,
-      };
 
   return new ImageResponse(
     (
@@ -59,7 +41,7 @@ export function GET(request: NextRequest) {
             "radial-gradient(circle at 65% 40%, #7d2a49 0%, #5c1a33 55%, #3e0f22 100%)",
           color: "#fbe6d0",
           padding: "36px",
-          fontFamily: isMarathi ? "TiroDevanagariMarathi" : "Georgia, serif",
+          fontFamily: "Georgia, serif",
           position: "relative",
         }}
       >
@@ -99,85 +81,95 @@ export function GET(request: NextRequest) {
         </div>
 
         {/* Right: Invitation details */}
-        <div
-          style={{
-            flex: 1,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            paddingLeft: "36px",
-            paddingRight: "20px",
-            textAlign: "center",
-          }}
-        >
+        {marathiTextDataUrl ? (
           <div
             style={{
+              flex: 1,
               display: "flex",
-              fontSize: isMarathi ? 24 : 20,
-              letterSpacing: isMarathi ? "0.02em" : "0.24em",
-              textTransform: isMarathi ? "none" : "uppercase",
-              color: "#fbd27a",
-              marginBottom: 18,
+              alignItems: "center",
+              justifyContent: "center",
             }}
           >
-            {copy.eyebrow}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={marathiTextDataUrl}
+              alt="क्षितिज आणि जान्हवी — शुभमंगल निमंत्रण"
+              style={{
+                width: "720px",
+                height: "558px",
+                objectFit: "contain",
+              }}
+            />
           </div>
+        ) : (
+          <div
+            style={{
+              flex: 1,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              paddingLeft: "36px",
+              paddingRight: "20px",
+              textAlign: "center",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                fontSize: 20,
+                letterSpacing: "0.24em",
+                textTransform: "uppercase",
+                color: "#fbd27a",
+                marginBottom: 18,
+              }}
+            >
+              Wedding Invitation
+            </div>
 
-          <div
-            style={{
-              display: "flex",
-              fontSize: isMarathi ? 60 : 74,
-              fontStyle: isMarathi ? "normal" : "italic",
-              color: "#fbe6d0",
-              lineHeight: isMarathi ? 1.2 : 1.05,
-              marginBottom: 24,
-            }}
-          >
-            {copy.couple}
-          </div>
+            <div
+              style={{
+                display: "flex",
+                fontSize: 74,
+                fontStyle: "italic",
+                color: "#fbe6d0",
+                lineHeight: 1.05,
+                marginBottom: 24,
+              }}
+            >
+              {`${WEDDING.couple.first} & ${WEDDING.couple.second}`}
+            </div>
 
-          <div
-            style={{
-              display: "flex",
-              fontSize: 24,
-              color: "#fbd27a",
-              padding: "10px 28px",
-              border: "1.5px solid rgba(232, 163, 61, 0.65)",
-              borderRadius: "999px",
-              marginBottom: 18,
-            }}
-          >
-            {copy.date}
-          </div>
+            <div
+              style={{
+                display: "flex",
+                fontSize: 24,
+                color: "#fbd27a",
+                padding: "10px 28px",
+                border: "1.5px solid rgba(232, 163, 61, 0.65)",
+                borderRadius: "999px",
+                marginBottom: 18,
+              }}
+            >
+              {WEDDING.dateDisplay}
+            </div>
 
-          <div
-            style={{
-              display: "flex",
-              fontSize: 22,
-              color: "rgba(251, 230, 208, 0.88)",
-            }}
-          >
-            {copy.venue}
+            <div
+              style={{
+                display: "flex",
+                fontSize: 22,
+                color: "rgba(251, 230, 208, 0.88)",
+              }}
+            >
+              {WEDDING.venueShort}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     ),
     {
       width: 1200,
       height: 630,
-      ...(marathiFont
-        ? {
-            fonts: [
-              {
-                name: "TiroDevanagariMarathi",
-                data: marathiFont,
-                style: "normal",
-                weight: 400,
-              },
-            ],
-          }
-        : {}),
     }
   );
 }
