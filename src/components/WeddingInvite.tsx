@@ -21,8 +21,9 @@ export function WeddingInvite() {
   const imageVariant = searchParams.get("img") === "v2" ? "v2" : "default";
   const soundOff = searchParams.get("sound") === "off";
   const showCredits = searchParams.get("c") !== "false";
+  const skipWelcome = searchParams.get("wlc") === "off";
 
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(skipWelcome);
   const [isPlaying, setIsPlaying] = useState(false);
   const { start, stop } = useAmbientAudio();
 
