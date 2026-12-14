@@ -17,6 +17,10 @@ import { ClosingFooter } from "./ClosingFooter";
 export function WeddingInvite() {
   const searchParams = useSearchParams();
   const guestName = formatGuestName(searchParams.get("name"));
+  const showDressCode = searchParams.get("dc") !== "false";
+  const imageVariant = searchParams.get("img") === "v2" ? "v2" : "default";
+  const soundOff = searchParams.get("sound") === "off";
+  const showCredits = searchParams.get("c") !== "false";
 
   const [isOpen, setIsOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -24,13 +28,14 @@ export function WeddingInvite() {
 
   const handleOpen = (withSound: boolean) => {
     setIsOpen(true);
-    if (withSound) {
+    if (!soundOff && withSound) {
       start();
       setIsPlaying(true);
     }
   };
 
   const handleToggleAudio = () => {
+    if (soundOff) return;
     if (isPlaying) {
       stop();
       setIsPlaying(false);
@@ -43,24 +48,32 @@ export function WeddingInvite() {
   return (
     <div className="min-h-screen bg-wine-deep">
       <AnimatePresence>
-        {!isOpen && <EntryGate guestName={guestName} onOpen={handleOpen} />}
+        {!isOpen && (
+          <EntryGate
+            guestName={guestName}
+            soundOff={soundOff}
+            onOpen={handleOpen}
+          />
+        )}
       </AnimatePresence>
 
-      <AudioToggle
-        isPlaying={isPlaying}
-        onToggle={handleToggleAudio}
-        visible={isOpen}
-      />
+      {!soundOff && (
+        <AudioToggle
+          isPlaying={isPlaying}
+          onToggle={handleToggleAudio}
+          visible={isOpen}
+        />
+      )}
 
       {/* Centered editorial container: full width on mobile, framed ~720px on desktop */}
       <main className="mx-auto min-h-screen w-full max-w-[720px] bg-bg shadow-[0_0_80px_rgba(0,0,0,0.45)] md:border-x md:border-gold/25">
         <Hero guestName={guestName} revealed={isOpen} />
         <Countdown />
-        <CoupleSpotlight />
+        <CoupleSpotlight imageVariant={imageVariant} />
         <Families />
         <Celebrations />
-        <DressCode />
-        <ClosingFooter />
+        {showDressCode && <DressCode />}
+        <ClosingFooter showCredits={showCredits} />
       </main>
     </div>
   );

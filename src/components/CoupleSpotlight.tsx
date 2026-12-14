@@ -6,13 +6,32 @@ import { WEDDING } from "@/data/wedding";
 import sparklersImg from "@/data/img/IMG-20261212-WA0037.jpg";
 import archImg from "@/data/img/IMG-20261212-WA0045.jpg";
 import beachImg from "@/data/img/IMG-20261212-WA0041.jpg";
+import formalFullImg from "@/data/img/v2/WhatsApp Image 2026-12-14 at 11.54.50.jpeg";
+import formalCloseImg from "@/data/img/v2/WhatsApp Image 2026-12-14 at 11.54.51.jpeg";
 import { RevealSection } from "./RevealSection";
 import { OrnamentDivider } from "./OrnamentDivider";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function CoupleSpotlight() {
+interface CoupleSpotlightProps {
+  imageVariant?: "default" | "v2";
+}
+
+export function CoupleSpotlight({
+  imageVariant = "default",
+}: CoupleSpotlightProps) {
   const prefersReduced = useReducedMotion();
+
+  const leftPhoto = imageVariant === "v2" ? formalFullImg : archImg;
+  const rightPhoto = imageVariant === "v2" ? formalCloseImg : beachImg;
+  const leftAlt =
+    imageVariant === "v2"
+      ? "Kshitij and Janhvi in traditional formal attire"
+      : "Kshitij and Janhvi beneath a warm stone archway";
+  const rightAlt =
+    imageVariant === "v2"
+      ? "Kshitij and Janhvi smiling together in traditional attire"
+      : "Kshitij and Janhvi smiling together on the beach";
 
   return (
     <RevealSection id="moments" className="px-5 py-6 text-center sm:px-10">
@@ -21,7 +40,7 @@ export function CoupleSpotlight() {
         <div className="relative aspect-[3/4] w-full sm:aspect-[4/5]">
           <Image
             src={sparklersImg}
-            alt="Kshitu and Janhvi celebrating with sparklers under the night sky"
+            alt="Kshitij and Janhvi celebrating with sparklers under the night sky"
             fill
             placeholder="blur"
             sizes="(max-width: 720px) 100vw, 600px"
@@ -55,7 +74,7 @@ export function CoupleSpotlight() {
         </div>
       </div>
 
-      {/* Two-photo Moments Together pair (WA0045 & WA0041) */}
+      {/* Two-photo Moments Together pair */}
       <div className="mx-auto mt-5 grid max-w-xl grid-cols-2 gap-3.5 sm:gap-5">
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 16 }}
@@ -65,12 +84,14 @@ export function CoupleSpotlight() {
           className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-line bg-card shadow-[0_6px_22px_rgba(92,26,51,0.08)]"
         >
           <Image
-            src={archImg}
-            alt="Kshitu and Janhvi beneath a warm stone archway"
+            src={leftPhoto}
+            alt={leftAlt}
             fill
             placeholder="blur"
             sizes="(max-width: 720px) 46vw, 290px"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
+              imageVariant === "v2" ? "object-top" : ""
+            }`}
           />
         </motion.div>
 
@@ -82,8 +103,8 @@ export function CoupleSpotlight() {
           className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-line bg-card shadow-[0_6px_22px_rgba(92,26,51,0.08)]"
         >
           <Image
-            src={beachImg}
-            alt="Kshitu and Janhvi smiling together on the beach"
+            src={rightPhoto}
+            alt={rightAlt}
             fill
             placeholder="blur"
             sizes="(max-width: 720px) 46vw, 290px"

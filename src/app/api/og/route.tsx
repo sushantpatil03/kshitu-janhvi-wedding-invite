@@ -1,21 +1,23 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import type { NextRequest } from "next/server";
 import { WEDDING } from "@/data/wedding";
 
-export const alt = `${WEDDING.couple.first} & ${WEDDING.couple.second} — Wedding Invitation`;
-
-export const size = {
-  width: 1200,
-  height: 630,
-};
-
-export const contentType = "image/png";
-
-export default function OpenGraphImage() {
-  const photoBuffer = readFileSync(
-    join(process.cwd(), "src/data/img/IMG-20261212-WA0045.jpg")
-  );
+export function GET(request: NextRequest) {
+  const variant = request.nextUrl.searchParams.get("img");
+  const photoBuffer =
+    variant === "v2"
+      ? readFileSync(
+          join(
+            process.cwd(),
+            "src/data/img/v2",
+            "WhatsApp Image 2026-12-14 at 11.54.50.jpeg"
+          )
+        )
+      : readFileSync(
+          join(process.cwd(), "src/data/img", "IMG-20261212-WA0045.jpg")
+        );
   const photoDataUrl = `data:image/jpeg;base64,${photoBuffer.toString("base64")}`;
 
   return new ImageResponse(
@@ -57,13 +59,15 @@ export default function OpenGraphImage() {
             border: "2px solid rgba(232, 163, 61, 0.5)",
           }}
         >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={photoDataUrl}
-            alt="Kshitij and Janhvi"
+            alt="Kshitij and Janhavi"
             style={{
               width: "100%",
               height: "100%",
               objectFit: "cover",
+              objectPosition: "top",
             }}
           />
         </div>
@@ -133,6 +137,9 @@ export default function OpenGraphImage() {
         </div>
       </div>
     ),
-    { ...size }
+    {
+      width: 1200,
+      height: 630,
+    }
   );
 }

@@ -8,6 +8,7 @@ import { OrnamentDivider } from "./OrnamentDivider";
 
 interface EntryGateProps {
   guestName: string | null;
+  soundOff?: boolean;
   onOpen: (withSound: boolean) => void;
 }
 
@@ -38,21 +39,26 @@ function CornerFlourish({ className = "" }: { className?: string }) {
   );
 }
 
-export function EntryGate({ guestName, onOpen }: EntryGateProps) {
+export function EntryGate({
+  guestName,
+  soundOff = false,
+  onOpen,
+}: EntryGateProps) {
   const prefersReduced = useReducedMotion();
-  const [showToast, setShowToast] = useState(true);
+  const [showToast, setShowToast] = useState(!soundOff);
 
   useEffect(() => {
+    if (soundOff) return;
     const timer = window.setTimeout(() => setShowToast(false), 4200);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [soundOff]);
 
   return (
     <motion.div
       role="dialog"
       aria-modal="true"
       aria-label="Wedding Invitation Envelope — tap anywhere to open"
-      onClick={() => onOpen(true)}
+      onClick={() => onOpen(!soundOff)}
       initial={{ opacity: 1 }}
       exit={
         prefersReduced
@@ -140,7 +146,7 @@ export function EntryGate({ guestName, onOpen }: EntryGateProps) {
           type="button"
           onClick={(e) => {
             e.stopPropagation();
-            onOpen(true);
+            onOpen(!soundOff);
           }}
           whileHover={prefersReduced ? undefined : { scale: 1.05 }}
           whileTap={prefersReduced ? undefined : { scale: 0.95 }}

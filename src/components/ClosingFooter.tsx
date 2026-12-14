@@ -1,7 +1,7 @@
 import { WEDDING } from "@/data/wedding";
 import { FallingPetals } from "./FallingPetals";
 
-export function ClosingFooter() {
+export function ClosingFooter({ showCredits = true }: { showCredits?: boolean }) {
   return (
     <footer className="relative overflow-hidden bg-[linear-gradient(180deg,#5c1a33_0%,#3e0f22_100%)] px-6 pb-[max(3rem,env(safe-area-inset-bottom))] pt-14 text-center text-cream">
       <FallingPetals count={7} />
@@ -22,9 +22,11 @@ export function ClosingFooter() {
           <span className="h-px w-8 bg-gold/40" />
         </div>
 
-        <p className="mt-8 text-[10px] tracking-[0.14em] text-cream/35">
-          Crafted with 🤍 by Sushant, Kshitij&apos;s brother
-        </p>
+        {showCredits && (
+          <p className="mt-8 text-[10px] tracking-[0.14em] text-cream/35">
+            Crafted with 🤍 by Sushant, Kshitij&apos;s brother
+          </p>
+        )}
       </div>
     </footer>
   );

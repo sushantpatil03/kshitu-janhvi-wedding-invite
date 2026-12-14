@@ -80,9 +80,9 @@ export const WEDDING = {
       subtitle: "An auspicious evening of turmeric & joy",
       date: "Sunday, 3 January 2027",
       time: "Evening onwards",
-      venue: "Datta Mandir, Bhadgaon",
-      address: "",
-      mapsUrl: "https://maps.app.goo.gl/EgurQKvYDwcas2dg9?g_st=aw",
+      venue: "Aditya Lawns",
+      address: "Bhadgaon, Maharashtra",
+      mapsUrl: "https://maps.google.com/?q=Aditya+Lawns+Bhadgaon",
     },
     {
       id: "wedding-muhurat",

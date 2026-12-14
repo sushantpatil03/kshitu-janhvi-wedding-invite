@@ -43,31 +43,51 @@ Open [http://localhost:3000/?name=Sushant](http://localhost:3000/?name=Sushant) 
 
 ---
 
+## URL Customization (Friends vs. Elders)
+
+When sharing a wedding invite across both **friends** and **family elders**, one single style rarely fits everyone. Instead of maintaining two separate websites, this template lets you tailor the experience directly through URL query parameters:
+
+| Parameter | Value | What It Does |
+|---|---|---|
+| `name` | `Sharma-Family` | Personalizes the entry gate & hero greeting (*"Dear Sharma Family,"*) |
+| `dc` | `false` | Hides the **Dress Code** section |
+| `img` | `v2` | Keeps the firecracker photo and swaps the 2 bottom photos (plus the WhatsApp/Instagram link preview `og:image`) to the formal traditional photos in `src/data/img/v2/` |
+| `sound` | `off` | Disables background audio completely and hides both the top-right **Sound On** capsule and the initial volume toast |
+| `c` | `false` | Hides the bottom footer credit line |
+
+### Example Links
+- **For Friends (full modern experience):**
+  `https://your-domain.com/?name=Aarav`
+- **For Elders (formal photos, no dress code, silent, no footer credit):**
+  `https://your-domain.com/?name=Kaka-Family&dc=false&img=v2&sound=off&c=false`
+
+---
+
 ## Project Structure
 
 ```text
 src/
 ├── app/
+│   ├── api/og/route.tsx     # Dynamic WhatsApp/Instagram OG image (`?img=v2` supported)
 │   ├── globals.css          # Theme tokens (wine, gold, rose, cream) & animations
 │   ├── layout.tsx           # Google Fonts & Open Graph metadata
-│   ├── opengraph-image.tsx  # WhatsApp share preview card generator
-│   └── page.tsx             # Entry route with Suspense boundary
+│   └── page.tsx             # Entry route with dynamic OG metadata & Suspense
 ├── components/
 │   ├── AudioToggle.tsx      # Background MP3 player + focus/visibility pause
 │   ├── Celebrations.tsx     # Event cards with Google Maps links
-│   ├── ClosingFooter.tsx    # Closing wine footer + subtle petals
+│   ├── ClosingFooter.tsx    # Closing wine footer + subtle petals (`?c=false` supported)
 │   ├── Countdown.tsx        # Live IST countdown timer
-│   ├── CoupleSpotlight.tsx  # Heroic couple photo + 2-up moments grid
-│   ├── DressCode.tsx        # Occasion attire & color swatches
+│   ├── CoupleSpotlight.tsx  # Firecracker photo + 2-up moments grid (`?img=v2` supported)
+│   ├── DressCode.tsx        # Occasion attire & color swatches (`?dc=false` supported)
 │   ├── EntryGate.tsx        # Tap-anywhere invite gate + volume toast
 │   ├── Families.tsx         # Bride & groom family cards
 │   ├── FallingPetals.tsx    # Sparse SVG marigold & rose petals
 │   ├── Hero.tsx             # Ganpati Bappa, toran, lanterns & couple names
 │   ├── SwayingLanterns.tsx  # Animated SVG brass lanterns
 │   ├── ToranGarland.tsx     # Fixed-aspect marigold & mango-leaf toran
-│   └── WeddingInvite.tsx    # Main client orchestrator
+│   └── WeddingInvite.tsx    # Main client orchestrator reading URL flags
 ├── data/
-│   ├── img/                 # Ganpati Bappa PNG & couple photos
+│   ├── img/                 # Ganpati Bappa PNG, default photos & `v2/` formal photos
 │   └── wedding.ts           # Single source of truth for all content & fonts
 └── lib/
     └── guest.ts             # Sanitizes & formats `?name=` query params
